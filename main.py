@@ -64,7 +64,7 @@ def crear_ruta(ruta_data: RutaCrear, session: Session = Depends(obtener_sesion))
 
 @app.get("/rutas/", response_model=List[RutaLeerDetalle], tags=["1. Rutas"])
 def leer_rutas(offset: int = 0, limit: int = 100, session: Session = Depends(obtener_sesion)):
-    """Obtiene la lista completa de todas las Rutas con detalles de Vehículo y Destino."""
+    """OBTIENE LA LISTA DE RUTAS COMPLETAS, CON DETALLES DE VEHÍCULO Y DESTINO."""
     rutas = session.exec(
         select(Ruta).offset(offset).limit(limit)
     ).all()
@@ -82,7 +82,7 @@ def leer_ruta(ruta_id: int, session: Session = Depends(obtener_sesion)):
 
 @app.post("/vehiculos/", response_model=VehiculoLeer, status_code=status.HTTP_201_CREATED, tags=["2. Vehículos"])
 def crear_vehiculo(vehiculo_data: VehiculoCrear, session: Session = Depends(obtener_sesion)):
-    """Registra un nuevo Vehículo (Bus)."""
+    """REGISTRA UN NUEVO BUS."""
     db_vehiculo = Vehiculo.model_validate(vehiculo_data)
     session.add(db_vehiculo)
     try:
@@ -117,11 +117,11 @@ def crear_destino(destino_data: DestinoCrear, session: Session = Depends(obtener
         session.rollback()
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, 
-            detail="El nombre del destino ya existe o hay un dato inválido."
+            detail="EL NOMBRE DEL DESTINO YA EXISTE O HAY ALGÚN DATO INVÁLIDO."
         )
 
 @app.get("/destinos/", response_model=List[DestinoLeer], tags=["3. Destinos"])
 def leer_destinos(session: Session = Depends(obtener_sesion)):
-    """Obtiene la lista de todos los Destinos."""
+    """LISTA DE TODOS LOS DESTINOS."""
     destinos = session.exec(select(Destino)).all()
     return destinos
