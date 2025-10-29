@@ -4,23 +4,23 @@ from sqlmodel import Field, SQLModel, Relationship
 # 1. Modelos Base
 
 class VehiculoBase(SQLModel):
-    placa: str = Field(primary_key=True, index=True, unique=True, description="Placa única del vehículo, usada como clave primaria.")
+    placa: str = Field(primary_key=True, index=True, unique=True, description="PLACA ÚNICA DEL VEHÍCULO.")
     marca: str
     modelo: str
     # CAMBIO: Ahora es Capacidad_Pasajeros
-    capacidad_pasajeros: int = Field(gt=0, description="Capacidad máxima de pasajeros.")
+    capacidad_pasajeros: int = Field(gt=0, description="CAPACIDAD MÁXIMA DE PASAJEROS.")
     nombre_operario: str
 
 class DestinoBase(SQLModel):
-    nombre_ciudad_o_municipio: str = Field(index=True, unique=True, description="Nombre de la ciudad o municipio de destino.")
-    cant_peajes: int = Field(ge=0, description="Cantidad de peajes en la ruta desde Bogotá.")
-    estado_via: str = Field(description="Estado general de la vía (ej: 'Bueno', 'Regular', 'Malo').")
+    nombre_ciudad_o_municipio: str = Field(index=True, unique=True, description="NOMBRE DE LA CIUDAD O MUNICIPIO DE DESTINO.")
+    cant_peajes: int = Field(ge=0, description="CANTIDAD DE PEAJES EN LA RUTA DESDE BOGOTÁ.")
+    estado_via: str = Field(description="ESTADO GENERAL DE LA VÍA (EJ: 'BUENO', 'REGULAR', 'MALO').")
 
 class RutaBase(SQLModel):
     # Partida es fija en "Bogotá"
-    partida: str = Field(default="Bogotá", description="Punto de partida (fijo en Bogotá).", const=True)
+    partida: str = Field(default="Bogotá", description="PUNTO DE PARTIDA (BOGOTÁ).", const=True)
     hora_salida: str
-    tiem_aprox_viaje: str = Field(description="Tiempo aproximado de viaje (ej: '10 horas').")
+    tiem_aprox_viaje: str = Field(description="TIEMPO APROX. DE VIAJE (EJ: '10 horas').")
     
     # Claves de relación (Foreign Keys)
     placa_vehiculo: Optional[str] = Field(default=None, foreign_key="vehiculo.placa")
