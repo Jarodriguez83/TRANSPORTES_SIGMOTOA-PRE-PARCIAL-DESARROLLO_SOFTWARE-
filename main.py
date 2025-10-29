@@ -34,8 +34,8 @@ app = FastAPI(
 @app.post("/rutas/", response_model=RutaLeer, status_code=status.HTTP_201_CREATED, tags=["1. Rutas"])
 def crear_ruta(ruta_data: RutaCrear, session: Session = Depends(obtener_sesion)):
     """
-    Crea una nueva asignación de Ruta. 
-    Regla de Negocio: Placa y Destino deben existir.
+    CREACIÓN DE ASIGNACIÓN DE RUTA. 
+    NOTA: LA PLACA Y EL DESTINO DEBEN EXISTIR PREVIAMENTE.
     """
     # 1. Validación de Placa y Destino (Manejo de Error HTTP 404)
     vehiculo = session.get(Vehiculo, ruta_data.placa_vehiculo)
@@ -44,12 +44,12 @@ def crear_ruta(ruta_data: RutaCrear, session: Session = Depends(obtener_sesion))
     if not vehiculo:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
-            detail=f"Vehículo con placa '{ruta_data.placa_vehiculo}' no encontrado."
+            detail=f"VEHÍCULO CON PLACA '{ruta_data.placa_vehiculo}' NO ENCONTRADO."
         )
     if not destino:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
-            detail=f"Destino con ID {ruta_data.id_destino} no encontrado."
+            detail=f"DESTINO CON ID '{ruta_data.id_destino}' NO ENCONTRADO."
         )
 
     # 2. Persistencia
